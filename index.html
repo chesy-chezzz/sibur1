@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homework – Class 1: Introduction to Logistics at SIBUR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f5f0eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .hw-container {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e4a2b, #2d6a3f);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        .header .sub {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            font-weight: 300;
+            margin-top: 2px;
+        }
+        .hw-body {
+            padding: 30px 35px 20px;
+            min-height: 500px;
+        }
+        .hw-body h2 {
+            font-size: 1.8rem;
+            color: #1e4a2b;
+            margin-bottom: 12px;
+            border-bottom: 3px solid #2d6a3f;
+            padding-bottom: 10px;
+        }
+        .hw-body h2 .badge {
+            font-size: 0.8rem;
+            background: #2d6a3f;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        .hw-body h3 {
+            font-size: 1.2rem;
+            color: #1e4a2b;
+            margin: 20px 0 12px;
+        }
+        .hw-body p,
+        .hw-body li {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #1e2a3a;
+        }
+        .hw-block {
+            background: #f8faff;
+            border: 1px solid #dce5f0;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+        .hw-block .question-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+        }
+        .hw-block input[type="text"] {
+            border: 2px solid #d0d9e6;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.95rem;
+            min-width: 140px;
+            flex: 1 1 140px;
+            transition: 0.2s;
+            background: white;
+        }
+        .hw-block input[type="text"]:focus {
+            outline: none;
+            border-color: #2d6a3f;
+            box-shadow: 0 0 0 3px rgba(45, 106, 63, 0.15);
+        }
+        .hw-block input.correct {
+            border-color: #1a8a3f;
+            background: #e6f5ec;
+        }
+        .hw-block input.wrong {
+            border-color: #b22234;
+            background: #fde8e8;
+        }
+        .hw-block select {
+            border: 2px solid #d0d9e6;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.95rem;
+            background: white;
+            cursor: pointer;
+            min-width: 120px;
+        }
+        .hw-block select:focus {
+            outline: none;
+            border-color: #2d6a3f;
+        }
+        .hw-block select.correct {
+            border-color: #1a8a3f;
+            background: #e6f5ec;
+        }
+        .hw-block select.wrong {
+            border-color: #b22234;
+            background: #fde8e8;
+        }
+        .hw-block .feedback-text {
+            font-weight: 600;
+            margin-left: 8px;
+            font-size: 0.9rem;
+            min-width: 60px;
+        }
+        .hw-block .feedback-text.correct {
+            color: #1a8a3f;
+        }
+        .hw-block .feedback-text.wrong {
+            color: #b22234;
+        }
+        .hw-block .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #e0e6ed;
+        }
+        .hw-block .actions button {
+            background: #2d6a3f;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .hw-block .actions button:hover {
+            background: #1e4a2b;
+            transform: scale(1.02);
+        }
+        .hw-block .actions button.secondary {
+            background: #e0e6ed;
+            color: #1e2a3a;
+        }
+        .hw-block .actions button.secondary:hover {
+            background: #d0d9e6;
+        }
+        .match-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 0;
+        }
+        .match-row .left-term {
+            font-weight: 600;
+            min-width: 140px;
+            color: #1e4a2b;
+        }
+        .match-row select {
+            min-width: 200px;
+            flex: 1 1 200px;
+        }
+        .vocab-review-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px 20px;
+            margin: 10px 0;
+        }
+        .vocab-review-grid .v-item {
+            display: flex;
+            gap: 8px;
+            padding: 4px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .vocab-review-grid .v-term {
+            font-weight: 600;
+            color: #1e4a2b;
+            min-width: 120px;
+        }
+        .vocab-review-grid .v-def {
+            color: #1e2a3a;
+        }
+        @media (max-width: 700px) {
+            .hw-body {
+                padding: 20px 18px;
+            }
+            .hw-body h2 {
+                font-size: 1.4rem;
+            }
+            .vocab-review-grid {
+                grid-template-columns: 1fr;
+            }
+            .match-row .left-term {
+                min-width: 100px;
+            }
+        }
+        @media print {
+            .hw-block .actions {
+                display: none !important;
+            }
+            .hw-block {
+                break-inside: avoid;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .hw-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hw-container">
+        <div class="header">
+            <h1>📚 Vocabulary Homework</h1>
+            <div class="sub">Class 1: Introduction to Logistics at SIBUR</div>
+        </div>
+        <div class="hw-body" id="hwBody"></div>
+    </div>
+
+    <script>
+        // ─── CLASS DATA ───
+        const classData = {
+            id: 1,
+            title: 'Introduction to Logistics at SIBUR',
+            vocab: [
+                ['Supply chain', 'The entire system of producing and delivering a product'],
+                ['Logistics', 'The process of planning and coordinating the movement of goods'],
+                ['Warehouse', 'A large building where products are stored before delivery'],
+                ['Inventory', 'The total amount of goods and materials held in stock'],
+                ['Distribution', 'The process of storing and transporting finished goods to customers'],
+                ['Inbound logistics', 'The movement of raw materials from suppliers to production'],
+                ['Outbound logistics', 'The movement of finished products from production to customers'],
+                ['Freight', 'Goods transported by truck, train, ship, or plane'],
+                ['Shipment', 'A quantity of goods sent together to a customer'],
+                ['Lead time', 'The time between placing an order and receiving delivery']
+            ],
+            sentences: [
+                'The ___ for this order is usually 10 days, but we can deliver faster if necessary.',
+                'SIBUR\'s new ___ hub in Vorsino can process up to 500,000 tonnes of polymer products per year.',
+                'We need to check the ___ to see how much polypropylene we have in stock.',
+                'The ___ network includes everything from raw material suppliers to the final customer.',
+                'Our ___ department coordinates all transportation and storage activities.',
+                'The ___ of finished products to customers is our main responsibility.',
+                'A large ___ of polyethylene is leaving the warehouse tomorrow.',
+                'The ___ can store up to 40,000 tonnes of polymers.'
+            ],
+            answers: ['lead time', 'distribution', 'inventory', 'supply chain', 'logistics', 'distribution', 'shipment',
+                'warehouse'
+            ]
+        };
+
+        // ─── RENDER ───
+        function render() {
+            const cls = classData;
+            let html = `<h2>Class ${cls.id}: ${cls.title} <span class="badge">Homework</span></h2>`;
+
+            // Vocabulary review
+            html += `<div class="hw-block"><h3>📖 Vocabulary Review</h3><div class="vocab-review-grid">`;
+            cls.vocab.forEach(([term, def]) => {
+                html += `<div class="v-item"><span class="v-term">${term}</span><span class="v-def">${def}</span></div>`;
+            });
+            html += `</div></div>`;
+
+            // Matching
+            const terms = cls.vocab.map(v => v[0]);
+            const defs = cls.vocab.map(v => v[1]);
+            const shuffledDefs = [...defs];
+            for (let i = shuffledDefs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledDefs[i], shuffledDefs[j]] = [shuffledDefs[j], shuffledDefs[i]];
+            }
+            html += `<div class="hw-block" data-component="matching" data-correct='${JSON.stringify(defs.map((d, i) => i))}'>`;
+            html += `<h3>🔗 Matching: Term → Definition</h3><p>Select the correct definition for each term.</p>`;
+            const options = shuffledDefs.map((d, idx) => `<option value="${idx}">${d}</option>`).join('');
+            terms.forEach((term, i) => {
+                html += `<div class="match-row">
+                            <span class="left-term">${term}</span>
+                            <select data-idx="${i}">
+                                <option value="">— choose —</option>
+                                ${options}
+                            </select>
+                            <span class="feedback-text" id="match_fb_${i}"></span>
+                        </div>`;
+            });
+            html +=
+                `<div class="actions"><button class="check-match-btn">✅ Check Matching</button><button class="reset-match-btn secondary">↻ Reset</button></div>`;
+            html += `</div>`;
+
+            // Fill in the blank
+            html += `<div class="hw-block" data-component="fillblank" data-answers='${JSON.stringify(cls.answers)}'>`;
+            html += `<h3>✏️ Fill in the blank</h3><p>Type the correct word. Instant feedback on blur or Enter.</p>`;
+            cls.sentences.forEach((s, i) => {
+                const parts = s.split('___');
+                html += `<div class="question-item">${i+1}. ${parts[0]}`;
+                html += `<input type="text" data-idx="${i}" placeholder="type answer" autocomplete="off">`;
+                html += `${parts[1] || ''} <span class="feedback-text" id="fb_${i}"></span></div>`;
+            });
+            html += `<div class="actions"><button class="reset-fill-btn secondary">↻ Reset Fill-ins</button></div>`;
+            html += `</div>`;
+
+            document.getElementById('hwBody').innerHTML = html;
+            attachEvents(cls);
+        }
+
+        function attachEvents(cls) {
+            // Matching
+            const matchBlock = document.querySelector('[data-component="matching"]');
+            if (matchBlock) {
+                const correct = JSON.parse(matchBlock.dataset.correct);
+                const selects = matchBlock.querySelectorAll('select');
+                const checkBtn = matchBlock.querySelector('.check-match-btn');
+                const resetBtn = matchBlock.querySelector('.reset-match-btn');
+
+                const checkMatch = () => {
+                    selects.forEach((sel, i) => {
+                        const fb = document.getElementById(`match_fb_${i}`);
+                        const val = parseInt(sel.value, 10);
+                        const selectedDef = sel.options[sel.selectedIndex]?.text;
+                        if (!selectedDef || val < 0) {
+                            fb.textContent = '⚠️ Select';
+                            fb.className = 'feedback-text wrong';
+                            sel.classList.remove('correct', 'wrong');
+                            return;
+                        }
+                        const originalDefs = cls.vocab.map(v => v[1]);
+                        const correctIdx = originalDefs.indexOf(selectedDef);
+                        if (correctIdx === correct[i]) {
+                            fb.textContent = '✓ Correct';
+                            fb.className = 'feedback-text correct';
+                            sel.classList.add('correct');
+                            sel.classList.remove('wrong');
+                        } else {
+                            fb.textContent = `✗ Try again`;
+                            fb.className = 'feedback-text wrong';
+                            sel.classList.add('wrong');
+                            sel.classList.remove('correct');
+                        }
+                    });
+                };
+
+                const resetMatch = () => {
+                    selects.forEach(sel => {
+                        sel.value = '';
+                        sel.classList.remove('correct', 'wrong');
+                    });
+                    document.querySelectorAll('.feedback-text').forEach(el => {
+                        el.textContent = '';
+                        el.className = 'feedback-text';
+                    });
+                };
+
+                if (checkBtn) checkBtn.addEventListener('click', checkMatch);
+                if (resetBtn) resetBtn.addEventListener('click', resetMatch);
+            }
+
+            // Fill in the blank
+            const fillBlock = document.querySelector('[data-component="fillblank"]');
+            if (fillBlock) {
+                const inputs = fillBlock.querySelectorAll('input[type="text"]');
+                const resetBtn = fillBlock.querySelector('.reset-fill-btn');
+                const answers = JSON.parse(fillBlock.dataset.answers);
+
+                const validateFB = (i) => {
+                    const inp = inputs[i];
+                    const fb = document.getElementById(`fb_${i}`);
+                    const userVal = inp.value.trim();
+                    const correct = answers[i] || '';
+                    if (userVal === '') {
+                        fb.textContent = '';
+                        fb.className = 'feedback-text';
+                        inp.classList.remove('correct', 'wrong');
+                        return;
+                    }
+                    if (userVal.toLowerCase() === correct.toLowerCase()) {
+                        inp.classList.add('correct');
+                        inp.classList.remove('wrong');
+                        fb.textContent = '✓ Correct!';
+                        fb.className = 'feedback-text correct';
+                    } else {
+                        inp.classList.add('wrong');
+                        inp.classList.remove('correct');
+                        fb.textContent = `✗ Hint: ${correct}`;
+                        fb.className = 'feedback-text wrong';
+                    }
+                };
+
+                inputs.forEach((inp, i) => {
+                    inp.addEventListener('blur', () => validateFB(i));
+                    inp.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            validateFB(i);
+                        }
+                    });
+                });
+
+                if (resetBtn) {
+                    resetBtn.addEventListener('click', () => {
+                        inputs.forEach((inp, i) => {
+                            inp.value = '';
+                            inp.classList.remove('correct', 'wrong');
+                            const fb = document.getElementById(`fb_${i}`);
+                            fb.textContent = '';
+                            fb.className = 'feedback-text';
+                        });
+                    });
+                }
+            }
+        }
+
+        render();
+    </script>
+
+</body>
+</html>
